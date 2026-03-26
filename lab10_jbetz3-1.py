@@ -7,4 +7,44 @@ Additional resources: Path Library, Princess Mars, Tarzan, Treasure Island,
     Monte Cristo
 """
 
-import pathlib
+from pathlib import Path
+import string
+
+class WordAnalyzer():
+    def __init__(self, filepath):
+        self.pathlibrary: Path = filepath
+        self.frequencies: dict[str, int]
+        
+    def process_file(self):
+        
+        if not self.pathlibrary.exists():
+            return False
+        try:
+            r = self.pathlibrary.open()
+        except FileNotFoundError as e:
+            print(f"Exception caught: {e}")
+        else:
+            content: list[str] = r.read().split(' ')
+            for key, word in enumerate(content):
+                content[key] = word.lower()
+                if string.punctuation in word:
+                    content[key] = word.strip(string.punctuation)
+                    
+                if not self.frequencies.get(word):
+                    self.frequencies.update({word: 1})
+                else:
+                    self.frequencies[word] = self.frequencies[word]+1
+            return True
+            
+        
+    def print_report(self):
+        print(sorted(self.frequencies))
+        
+
+def main():
+    wordanalyzer: WordAnalyzer = WordAnalyzer(Path.cwd()/"Tarzan.txt")
+    wordanalyzer.process_file()
+    wordanalyzer.print_report()
+
+if __name__ is "__main__":
+    main()
