@@ -32,9 +32,7 @@ class WordAnalyzer():
                 
                 if string.punctuation in word:
                     content[key] = word.strip(string.punctuation)
-                    
-                    
-                    
+
                 if not self.frequencies.get(word):
                     self.frequencies.update({word: 1})
                 else:
@@ -43,7 +41,10 @@ class WordAnalyzer():
             
         
     def print_report(self):
-        print(sorted(self.frequencies))
+        sorted_frequencies: dict[str, int] 
+        sorted_frequencies = dict(sorted(self.frequencies.items()))
+        for key in sorted_frequencies:
+            print(f"{key:<20}:: {sorted_frequencies[key]}")
         
 
 def main():
