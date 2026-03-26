@@ -24,12 +24,15 @@ class WordAnalyzer():
         except FileNotFoundError as e:
             print(f"Exception caught: {e}")
         else:
-            content: list[str] = r.read().split(' ')
+            translation_table = str.maketrans('','', string.punctuation+"“”’‘")
+            book: str = r.read().replace("\n", " ").translate(translation_table)
+            content: list[str] = book.split(" ")
             for key, word in enumerate(content):
                 content[key] = word.lower()
                 
                 if string.punctuation in word:
                     content[key] = word.strip(string.punctuation)
+                    
                     
                     
                 if not self.frequencies.get(word):
@@ -44,9 +47,11 @@ class WordAnalyzer():
         
 
 def main():
-    wordanalyzer: WordAnalyzer = WordAnalyzer(Path.cwd()/"Tarzan.txt")
-    wordanalyzer.process_file()
-    wordanalyzer.print_report()
+    wordanalyzer: WordAnalyzer = WordAnalyzer(Path.cwd()/"treasure_island.txt")
+    if wordanalyzer.process_file():
+        wordanalyzer.print_report()
+    else:
+        print("Errored")
 
 if __name__ == "__main__":
     main()
