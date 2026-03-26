@@ -13,22 +13,24 @@ import string
 class WordAnalyzer():
     def __init__(self, filepath):
         self.pathlibrary: Path = filepath
-        self.frequencies: dict[str, int]
+        self.frequencies: dict[str, int] = {}
         
     def process_file(self):
         
         if not self.pathlibrary.exists():
             return False
         try:
-            r = self.pathlibrary.open()
+            r = self.pathlibrary.open(encoding="utf-8")
         except FileNotFoundError as e:
             print(f"Exception caught: {e}")
         else:
             content: list[str] = r.read().split(' ')
             for key, word in enumerate(content):
                 content[key] = word.lower()
+                
                 if string.punctuation in word:
                     content[key] = word.strip(string.punctuation)
+                    
                     
                 if not self.frequencies.get(word):
                     self.frequencies.update({word: 1})
@@ -46,5 +48,5 @@ def main():
     wordanalyzer.process_file()
     wordanalyzer.print_report()
 
-if __name__ is "__main__":
+if __name__ == "__main__":
     main()
