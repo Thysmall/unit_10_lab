@@ -11,8 +11,9 @@ from pathlib import Path
 import string
 
 class WordAnalyzer():
-    def __init__(self, filepath):
+    def __init__(self, filepath: Path, skipped_words: list[str] = []):
         self.pathlibrary: Path = filepath
+        self.skipped_words: list[str] = skipped_words
         self.frequencies: dict[str, int] = {}
         
     def process_file(self):
@@ -28,12 +29,14 @@ class WordAnalyzer():
             book: str = r.read().replace("\n", " ").translate(translation_table)
             content: list[str] = book.split(" ")
             for key, word in enumerate(content):
-                content[key] = word.lower()
+                word = word.lower()
                 
                 if string.punctuation in word:
                     content[key] = word.strip(string.punctuation)
 
-                if not self.frequencies.get(word):
+                if word in self.skipped_words:
+                    continue
+                elif not self.frequencies.get(word):
                     self.frequencies.update({word: 1})
                 else:
                     self.frequencies[word] = self.frequencies[word]+1
