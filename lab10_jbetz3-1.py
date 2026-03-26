@@ -48,8 +48,12 @@ class WordAnalyzer():
     def print_report(self):
         sorted_frequencies: dict[str, int] 
         sorted_frequencies = dict(sorted(self.frequencies.items()))
+        iterator: int = 0
         for key in sorted_frequencies:
             print(f"{key:<20}:: {sorted_frequencies[key]}")
+            iterator += 1
+            if iterator % 40 == 0:
+                input("Press enter to continue scroll...")
         
 
 def main():
