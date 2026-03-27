@@ -119,7 +119,7 @@ def main():
         #Get any words they want to skip and formats them properly
         words: str
         words = input("Input words that you want to skip separated by commas: ")
-        skipped_words: list[str] = words.split(",")
+        skipped_words: list[str] = words.split(",") + [" "]
         for index, word in enumerate(skipped_words):
             skipped_words[index] = word.strip().lower()
         #Creates the word analyzer to process and output results of file
